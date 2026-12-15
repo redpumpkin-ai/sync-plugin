@@ -13,6 +13,7 @@ Skills that make coding agents (Claude Code, Codex) follow the team's Sync by Re
 | `sync-docs <handoff\|adr\|prd\|runbook\|postmortem\|meeting\|roadmap\|blank\|search\|update\|publish> [title-or-query] [--ticket KEY] [--project NAME]` | Write project docs in Sync Knowledge from a template, link them to the ticket, and publish after you approve. |
 | `sync-plan-from-doc <path-or-doc-id> [--project NAME]` | Read a PRD or project doc, propose the project, milestones, tickets, assignees and repo, and create them after you approve. |
 | `sync-digest` | Show what's on your plate: open tickets, overdue or due-soon tickets, incident reviews waiting on you, and PRs waiting for your review. Read-only. |
+| `sync-incident [incident-id]` | List open incidents or summarize one incident's investigation, root cause and remediation, with links. Read-only; approve or dismiss in the Sync web app. |
 | `sync-projects` | Compare a project's tickets with a schedule or plan, show a before/after table, and apply dates, descriptions and comments after you confirm. |
 | `sync-timeline` | Map a schedule onto ticket dates and flag conflicts with dependencies, milestones and the project dates. |
 | `sync-ticket-audit` | Review tickets for stale descriptions, missing criteria, dates or milestones, and mismatched status. Read-only. |
@@ -110,6 +111,16 @@ you can disable one in `/mcp`.
 1. Open the repo and run `sync-init`.
 2. Confirm the Sync project key and verify command it proposes.
 3. Review the `AGENTS.md` and `CLAUDE.md` changes, then commit and push them so the whole team gets the same rules.
+
+### Several organizations
+
+With one organization you need nothing more: the default `sync` server picks it for you. With several, the default server refuses and lists your organizations' URLs; add one MCP server per organization with its URL `https://sync.redpumpkin.ai/mcp/{orgSlug}`, for example:
+
+```bash
+claude mcp add --transport http --client-id sync-mcp-cli --callback-port 33418 sync-acme https://sync.redpumpkin.ai/mcp/acme
+```
+
+Sign in once per organization: tokens are stored per URL. Some tools (incidents, Docs) may not be enabled in every organization; the skills say so instead of failing. `.mcp.json` and `.codex-plugin/mcp.json` do not change.
 
 ## Daily flow
 

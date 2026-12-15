@@ -16,13 +16,13 @@ allowed-tools:
 
 # sync-digest
 
-Read-only; "mine" is the signed-in account. Notes: `references/background.md`.
+Read-only. Notes: `references/background.md`.
 
 ## Collect
 
-1. `get_profile` → the user's `email`. Today's date and timezone come from the system clock (`date`). Never infer them from ticket timestamps.
+1. `get_profile` → the user's `email`, and `organization` when present. Date and timezone come from `date`, never from ticket timestamps.
 2. `search_tickets` with `assignee` = that **email** and `status` = BACKLOG, TODO, IN_PROGRESS, IN_REVIEW, APPROVED, `limit` 50. Filter by email, not name: the filter matches substrings, so a name can pull in other people's tickets. Every count in the digest comes from this one result.
-3. `list_my_pending_reviews`: incident investigations and remediation proposals waiting on the user. If the tool is missing, the Sync server is older than this skill; write "not available on this Sync server" in that section.
+3. `list_my_pending_reviews`: incident investigations and remediation proposals waiting on the user. If the tool is missing, write "not enabled for this organization or not available on this Sync server" in that section. Point to details with `/sync:sync-incident <id>`.
 4. `gh search prs --review-requested=@me --state=open --json url,title,repository,createdAt`: PRs waiting for the user's review. If `gh` is missing or not signed in, write "GitHub not checked" in that section.
 5. Agent questions: for up to 10 BACKLOG/TODO tickets from step 2 (priority order) call `list_ticket_comments`. A ticket whose last `[QUESTION]` is unanswered is waiting on you (rule: `references/background.md`).
 
@@ -33,7 +33,7 @@ Compute due-date buckets from `dueDate` against today: **overdue** (before today
 Use exactly this shape. Omit a section only when the template says so. Keep each item to one line: `KEY title — status, detail` with a link.
 
 ```
-**Sync digest · <weekday, date>** — <N> open tickets: <x> in progress, <y> in review, <z> backlog/todo
+**Sync digest · <weekday, date>**<, organization name only when `get_profile` returned one> — <N> open tickets: <x> in progress, <y> in review, <z> backlog/todo
 
 **Needs you now**
 - <overdue tickets>, <due-soon tickets>, <pending incident reviews / remediation approvals>, <PRs awaiting your review>, <tickets with an unanswered `[QUESTION]`>
@@ -46,4 +46,4 @@ Use exactly this shape. Omit a section only when the template says so. Keep each
 **Next step:** <one concrete action, e.g. "Start GTN-3: /sync:sync-start-ticket GTN-3">
 ```
 
-Copy ticket titles exactly as Sync returns them, without translating or rewording them. Leave out anything that is not the user's Sync work or a review request (other repos' stale PRs, general GitHub activity). Do not add advice beyond the single next step.
+Copy ticket titles exactly as Sync returns them, untranslated. Leave out anything that is not the user's Sync work or a review request. Add no advice beyond the single next step.
