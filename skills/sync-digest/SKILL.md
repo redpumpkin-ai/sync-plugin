@@ -46,4 +46,4 @@ Use exactly this shape. Omit a section only when the template says so. Keep each
 **Next step:** <one concrete action, e.g. "Start GTN-3: /sync:sync-start-ticket GTN-3">
 ```
 
-Copy ticket titles exactly as Sync returns them. Leave out anything that is not the user's Sync work or a review request. Add no advice beyond the single next step.
+Copy ticket titles exactly as Sync returns them, untranslated. Leave out anything that is not the user's Sync work or a review request. Add no advice beyond the single next step.

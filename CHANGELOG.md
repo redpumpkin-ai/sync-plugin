@@ -10,7 +10,7 @@ Requires: tool MCP add_ticket_comment, change_ticket_status, create_document, cr
 Needs the Sync server with the `list_incidents` and `get_investigation` tools (incident tools need the `alerts:update` permission).
 
 - New `sync-incident` skill: lists open incidents, or summarizes one incident's investigation (root cause with confidence, evidence links, limitations, latest remediation, ticket). Read-only; approve and dismiss stay in the Sync web app.
-- Ready for several organizations: `sync-incident`, `sync-digest` and `sync-docs` say "not enabled for this organization" when a tool is missing there, and `sync-digest` and `sync-incident` show the organization name when the server reports one. README has a new "Several organizations" section (one MCP server per organization, one sign-in each). `.mcp.json` is unchanged.
+- Ready for several organizations: `sync-incident`, `sync-digest` and `sync-docs` say "not enabled for this organization" when a tool is missing there, and `sync-digest` and `sync-incident` show the organization name when the server reports one. README has a new "Several organizations" section (the default server picks your organization when you have one; with several, add one MCP server per organization, one sign-in each). `.mcp.json` is unchanged.
 - `sync-digest` points to `/sync:sync-incident <id>` for incident details.
 
 ## 0.4.4 - 2026-11-27

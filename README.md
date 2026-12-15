@@ -114,7 +114,7 @@ you can disable one in `/mcp`.
 
 ### Several organizations
 
-With one organization you need nothing more. With several, the default `sync` server is your first organization; add a second MCP server for each other one, with that organization's URL `https://sync.redpumpkin.ai/mcp/{orgSlug}` (ask an admin for the slug), for example:
+With one organization you need nothing more: the default `sync` server picks it for you. With several, the default server refuses and lists your organizations' URLs; add one MCP server per organization with its URL `https://sync.redpumpkin.ai/mcp/{orgSlug}`, for example:
 
 ```bash
 claude mcp add --transport http --client-id sync-mcp-cli --callback-port 33418 sync-acme https://sync.redpumpkin.ai/mcp/acme
