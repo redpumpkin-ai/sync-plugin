@@ -11,9 +11,9 @@ effort: medium
 
 # sync-docs
 
-Writes project documentation in Sync Knowledge, the wiki, so hand-overs and decisions live where teammates search, not in chat or a local file. Tools are named without client prefix.
+Writes project docs in Sync Knowledge, the wiki, where teammates search. Tool names have no client prefix.
 
-Read `../_shared/conventions.md` (`_shared/conventions.md` in a ZIP upload) for tags, approval, wiki and secrets rules. Templates, edge rules: `references/templates.md`.
+Read `../_shared/conventions.md` (`_shared/conventions.md` in a ZIP upload) for tags, approval, wiki and secrets rules. Templates: `references/templates.md`.
 
 ## Arguments
 
@@ -23,6 +23,7 @@ A template name (handoff, adr, prd, runbook, postmortem, meeting, roadmap, blank
 
 - Ticket: `--ticket`, else the key in the current branch name. `get_ticket` gives its `id`; `ticketIds` takes that id, not the key. None found: ask, offer `/sync-tickets`; only if the user says there is none, create it unlinked, skip the DOC comment and say so.
 - Project: `--project`, else this repo's row in the AGENTS.md Sync section (Project ID column; the older single-line form is one row), else the ticket's project. `list_projects` gives ids.
+- Knowledge tools missing: say Docs is not enabled for this organization yet, then stop.
 - Space: `list_document_spaces` with that project id. None, or only VIEW role: tell the user and stop.
 - Anything ambiguous: ask.
 
@@ -32,7 +33,7 @@ A template name (handoff, adr, prd, runbook, postmortem, meeting, roadmap, blank
 2. Build the content from this session, never an empty template: branch commits and short diff against the default branch (`git log`, `git diff --stat`), `get_ticket`, `list_ticket_comments`, following the template. Ask for missing facts, never invent.
 3. Show the draft and wait for the user's agreement.
 4. `create_document` (spaceId, title, template, content, ticketIds); `publish_document` with the returned version; `add_ticket_comment` with the DOC comment.
-5. Report title, URL, ticket. If publish failed after create, say the draft exists and offer `/sync-docs publish`; never create it twice.
+5. Report title, URL, ticket. If publish failed, say the draft exists and offer `/sync-docs publish`; never create twice.
 
 ## Update and publish
 

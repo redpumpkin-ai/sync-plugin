@@ -3,6 +3,16 @@
 Changes to the Sync agent plugin. Each entry lists the Sync MCP tools the skills call
 ("Requires: tool MCP ..."); a server release must keep every listed tool available.
 
+## 0.5.0 - 2026-12-15
+
+Requires: tool MCP add_ticket_comment, change_ticket_status, create_document, create_milestone, create_project, create_ticket, get_document, get_investigation, get_my_work_summary, get_profile, get_project_dates, get_ticket, get_ticket_branch_name, get_ticket_dates, link_repository, list_assignees, list_document_spaces, list_incidents, list_milestones, list_my_pending_reviews, list_projects, list_repositories, list_ticket_comments, post_project_update, publish_document, search_documents, search_tickets, update_document, update_project_dates, update_ticket, update_ticket_dates
+
+Needs the Sync server with the `list_incidents` and `get_investigation` tools (incident tools need the `alerts:update` permission).
+
+- New `sync-incident` skill: lists open incidents, or summarizes one incident's investigation (root cause with confidence, evidence links, limitations, latest remediation, ticket). Read-only; approve and dismiss stay in the Sync web app.
+- Ready for several organizations: `sync-incident`, `sync-digest` and `sync-docs` say "not enabled for this organization" when a tool is missing there, and `sync-digest` and `sync-incident` show the organization name when the server reports one. README has a new "Several organizations" section (one MCP server per organization, one sign-in each). `.mcp.json` is unchanged.
+- `sync-digest` points to `/sync:sync-incident <id>` for incident details.
+
 ## 0.4.4 - 2026-11-27
 
 Requires: tool MCP add_ticket_comment, change_ticket_status, create_document, create_milestone, create_project, create_ticket, get_document, get_my_work_summary, get_profile, get_project_dates, get_ticket, get_ticket_branch_name, get_ticket_dates, link_repository, list_assignees, list_document_spaces, list_milestones, list_my_pending_reviews, list_projects, list_repositories, list_ticket_comments, post_project_update, publish_document, search_documents, search_tickets, update_document, update_project_dates, update_ticket, update_ticket_dates

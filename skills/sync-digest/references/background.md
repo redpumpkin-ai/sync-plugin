@@ -7,3 +7,5 @@ A short, same-shape-every-time summary of what the signed-in user owns in Sync a
 Sync tools may carry a client prefix (e.g. `mcp__sync__search_tickets`); this skill uses bare names. If they are not listed, search for them before concluding Sync is not connected.
 
 Agent questions. `sync-run-ticket` asks about grey areas with a `[QUESTION]` ticket comment, and ticket comments notify nobody, so the digest is where the user sees them. What counts as unanswered is defined once in `../_shared/conventions.md` (`_shared/conventions.md` in a ZIP upload), Comment tags. The digest stays read-only: it lists the ticket and links it, and does not answer for the user.
+
+"Mine" is the signed-in account, so the digest always reads as the OAuth user.

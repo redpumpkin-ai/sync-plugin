@@ -20,6 +20,7 @@ Lists the Sync skills. It does no work itself: answer with the table below, pick
 | Start a ticket (branch → IN_PROGRESS) | `/sync:sync-start-ticket <KEY>` | `$sync-start-ticket <KEY>` |
 | Finish a ticket (verify, commit, PR → IN_REVIEW) | `/sync:sync-complete-ticket [ticket-key]` | `$sync-complete-ticket [ticket-key]` |
 | Let an agent carry tickets to a draft PR unattended, e.g. overnight | `/sync:sync-run-ticket <KEY ...\|--queue> [--yolo]` | `$sync-run-ticket <KEY ...\|--queue> [--yolo]` |
+| See open incidents or summarize an incident's investigation and root cause | `/sync:sync-incident [incident-id] [--status STATUS] [--project KEY]` | `$sync-incident [incident-id] [--status STATUS] [--project KEY]` |
 | Write, find or update project docs (hand-off, ADR, PRD, runbook, postmortem, meeting, roadmap) | `/sync:sync-docs <handoff\|adr\|prd\|runbook\|postmortem\|meeting\|roadmap\|blank\|search\|update\|publish> [title-or-query] [--ticket KEY] [--project NAME]` | `$sync-docs <handoff\|adr\|prd\|runbook\|postmortem\|meeting\|roadmap\|blank\|search\|update\|publish> [title-or-query] [--ticket KEY] [--project NAME]` |
 | Turn a PRD or project doc into a project, repo, milestones and tickets | `/sync:sync-plan-from-doc <path-or-doc-id> [--project NAME]` | `$sync-plan-from-doc <path-or-doc-id> [--project NAME]` |
 | Bring a project in line with a schedule or plan | `/sync:sync-projects [project-key] [schedule-or-plan-file]` | `$sync-projects [project-key] [schedule-or-plan-file]` |
